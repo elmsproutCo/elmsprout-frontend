@@ -1,29 +1,30 @@
-function ProviderCard() {
+interface ProviderCardProps {
+    name: string;
+    rate: string;
+    service: string
+    title: string;
+    imageUrl: string;
+}
+
+function ProviderCard({ name, rate, service, title, imageUrl } : ProviderCardProps) {
     return (
         <div className="w-80">  
             <img 
-                src="/headshot.png"
+                src={imageUrl}
                 className="w-full h-50 object-cover rounded-3xl shadow-sm"
             />
             <div className="px-4 py-5">  
                 <div className="flex justify-between">
                     <h3 className="text-xl font-medium text-gray-800 tracking-tight">  
-                        Reece Hutchison
+                        {name}
                     </h3>
                     <h3 className="text-base font-medium text-gray-500 tracking-tight">
-                        30$ CAD / hour 
+                        {rate}$ CAD / hour 
                     </h3>
                 </div>
-
-                <div className="flex justify-between">
-                    <p className="text-sm text-gray-500 mt-1.5 leading-snug"> 
-                        Computer Science Tutor
-                    </p>
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
-                         <span className="text-yellow-500">★</span>
-                        <span>4.8 (213)</span>
-                    </div>
-                </div>
+                <p className="text-sm text-gray-500 mt-1.5 leading-snug"> 
+                    {title} {service}
+                </p>
             </div>
         </div>
     );
