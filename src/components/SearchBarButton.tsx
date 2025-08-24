@@ -8,7 +8,7 @@ function SearchBarButton({ text, onTextClick }: SearchBarButtonProps) {
     <>
       <button
         onClick={onTextClick}
-        className="w-full flex-1 px-3 py-10 text-left hover:bg-gray-100"
+        className="w-full flex-1 px-3 py-10 text-left hover:bg-gray-100 cursor-pointer"
       >
         {text}
       </button>

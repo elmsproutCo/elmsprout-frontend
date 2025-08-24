@@ -1,23 +1,66 @@
 import SignUp from "./SignUp"
+import SearchBar from "./SearchBar";
+import ProviderRow from "./ProviderRow";
 
 function LandingPage() {
     return (
     <>
-      <div className="flex flex-col bg-gray-100">
-        <div className="flex flex-row justify-between">
-          <div className="h-10 w-10 bg-black rounded-full mx-3 mt-3">
-            <p className="text-white">Logo</p>
+      <div className="flex flex-col bg-white">
+        <div className="bg-gray-100">
+          <div className="grid grid-cols-3 items-center px-4 py-2">
+            {/* LEFT SIDE - Column 1 */}
+            <div className="flex items-center">
+              <div className="h-10 w-10 bg-green-700 rounded-full flex items-center justify-center">
+                <p className="text-white text-xs">Logo</p>
+              </div>
+              <p className="px-3 text-green-700 font-bold">Elmsprout</p>
+            </div>
+            
+            {/* MIDDLE - Column 2 (perfectly centered) */}
+            <div className="text-center">
+              <p className="font-bold">Bookings / schedule (not working, only when signed in)</p>
+            </div>
+            
+            {/* RIGHT SIDE - Column 3 */}
+            <div className="flex flex-row gap-5 items-center justify-end">
+              <p className="font-bold">Become a provider (not working)</p>
+              <SignUp />
+            </div>
           </div>
-          <div className="flex flex-row gap-5 mt-3">
-            <p className="mt-2 font-bold">Become a provider (not working)</p>
-            <SignUp />
+          
+          {/* Search Bar */}
+          <div className="flex justify-center px-4 py-8">
+
+            <div className="w-full max-w-5xl">
+              <SearchBar 
+                button1Text="What"
+                button2Text="Where"
+                button3Text="When"
+                button1Function={() => console.log("What!")}
+                button2Function={() => console.log("Where!")}
+                button3Function={() => console.log("When!")}
+                searchButtonFunction={() => console.log("Search!")}
+                searchEmoji="🔍"
+              />
+            </div>
           </div>
         </div>
-        <div>
+
+        <div className="py-10"/>
+
+        {/* Provider Rows */}
+        <div className="w-full pb-10">
+          <ProviderRow serviceText="Tutors"/>
+          <div className="py-10"/>
+          <ProviderRow serviceText="Trainers"/>
+        </div>
+
+        <div className="bg-gray-100 h-50 w-full">
+          <p className="py-6 px-6 font-bold">Reece Hutchison's Elmsprout.</p>
         </div>
       </div> 
     </>
     )
 }
 
-export default LandingPage; 
+export default LandingPage;
