@@ -8,7 +8,7 @@ interface ProviderCardProps {
 
 function ProviderCard({ name, rate, service, title, imageUrl } : ProviderCardProps) {
     return (
-        <div className="w-80">  
+        <div className="w-80 flex-shrink-0">  
             <img 
                 src={imageUrl}
                 className="w-full h-50 object-cover rounded-3xl shadow-sm"
