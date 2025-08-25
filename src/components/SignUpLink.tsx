@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function SignUp() {
+function SignUpLink() {
     return (
         <Link to="/signUp" className="bg-green-700 px-6 py-2 rounded-full text-white hover:bg-green-600">
             Sign Up
@@ -8,4 +8,4 @@ function SignUp() {
     );
 }
 
-export default SignUp;
+export default SignUpLink;

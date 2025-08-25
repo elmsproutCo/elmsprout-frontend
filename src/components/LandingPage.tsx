@@ -1,4 +1,4 @@
-import SignUp from "./SignUp"
+import SignUpLink from "./SignUpLink";
 import SearchBar from "./SearchBar";
 import ProviderRow from "./ProviderRow";
 
@@ -24,7 +24,7 @@ function LandingPage() {
             {/* RIGHT SIDE - Column 3 */}
             <div className="flex flex-row gap-5 items-center justify-end">
               <p className="font-bold">Become a provider (not working)</p>
-              <SignUp />
+              <SignUpLink />
             </div>
           </div>
           
