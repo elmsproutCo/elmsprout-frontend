@@ -8,10 +8,14 @@ function SignUpPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const [errorMessage, setErrorMessage] = useState("");
+
   function registerUser() {
+    setErrorMessage(""); // reset error message
+    
     const newUser = {
       email: email,
-      passwordHash: password,
+      unhashedPassword: password,
       firstName: firstName,
       lastName: lastName
     }
@@ -22,6 +26,25 @@ function SignUpPage() {
       })
       .catch(error => {
         console.log("Error creating user:", error);
+
+        let errorMessage = "Something went wrong. Please try again.";
+
+        if (error.response?.data?.message) {
+
+          const backendMessage = error.response.data.message;
+
+          if (backendMessage.includes('duplicate key') || 
+              backendMessage.includes('users_email_key') ||
+              backendMessage.includes('already exists')) {
+                errorMessage = "An account with this email already exists. Please try signing in instead.";
+          } else {
+            errorMessage = error.response.data.message
+          }
+          
+        } else if (error.message === "Network Error") {
+            errorMessage = "Unable to connect to server. Please try again later.";
+        }
+        setErrorMessage(errorMessage);
       });
   }
 
@@ -40,6 +63,7 @@ function SignUpPage() {
             password={password}
             setPassword={setPassword}
             onRegister={registerUser}
+            errorMessage={errorMessage}
           />
         </div>
       </div>

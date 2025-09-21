@@ -10,6 +10,7 @@ interface SignUpCardProps {
   password: string;
   setPassword: (value: string) => void;
   onRegister: () => void;
+  errorMessage: string;
 }
 
 function SignUpCard({ 
@@ -17,11 +18,12 @@ function SignUpCard({
   lastName, setLastName,
   email, setEmail,
   password, setPassword,
-  onRegister
+  onRegister,
+  errorMessage
 }: SignUpCardProps) {
   return (
     <>
-      <div className="flex flex-col items-center text-center gap-4">
+      <div className="flex flex-col items-center text-center gap-4 max-w-sm">
         <p className="font-bold text-xl">Sign up for an Account</p>
         <p className="text-gray-500 text-sm pb-4">Let's get you set up so you can start using Elmsprout!</p>
         
@@ -43,7 +45,7 @@ function SignUpCard({
         
         <div className="flex flex-col w-full">
           <p className="text-left">Password</p>
-          <TextInput text="Enter a strong password" value={password} onChange={setPassword}/>
+          <TextInput text="Enter a strong password" value={password} onChange={setPassword} type="password" />
         </div>
       
         <p className="text-gray-600 text-sm">I accept Elmsprout's Terms and Conditions (link)</p>
@@ -55,6 +57,13 @@ function SignUpCard({
           Sign Up
         </button>
 
+        {errorMessage && (
+          <p className="text-red-600 text-sm max-w-full break-words">
+            {errorMessage}
+          </p>
+        )}
+
+        <div className="py-5"></div>
         <p>Or sign up using google or apple... (link)</p>
 
       </div>
