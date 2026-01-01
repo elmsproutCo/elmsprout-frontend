@@ -2,6 +2,8 @@ import { useState } from "react";
 import SignUpCard from "./SignUpCard";
 import axios from "axios";
 
+const API_URL = import.meta.env.API_URL || "http://localhost:8080";
+
 function SignUpPage() { 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -20,7 +22,7 @@ function SignUpPage() {
       lastName: lastName
     }
 
-    axios.post("http://localhost:8080/api/users/createUser", newUser)
+    axios.post(`${API_URL}/api/users/createUser`, newUser)
       .then(response => {
         console.log("User created:", response.data);
       })
