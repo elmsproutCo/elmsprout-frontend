@@ -3,7 +3,7 @@ import LandingPage from "./components/LandingPage"
 import SignUpPage from './components/SignUpPage';
 import LoginPage from './components/LoginPage';
 
-function App() {
+function App() { 
   return (
     <Router>
       <div className="min-h-screen bg-white">
