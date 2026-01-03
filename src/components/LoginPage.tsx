@@ -14,14 +14,12 @@ function LoginPage() {
   function handleLogin() {
     setErrorMessage("");
 
-    axios.post(`${API_URL}/api/auth/login`, {}, {
-      headers: {
-        email: email,
-        password: password
-      }
+    axios.post(`${API_URL}/api/auth/login`, {
+      email: email,
+      password: password
     })
       .then(response => {
-        const jwt = response.data.jwt;
+        const jwt = response.data.token;
         console.log("JWT:", jwt);
       })
       .catch(error => {
