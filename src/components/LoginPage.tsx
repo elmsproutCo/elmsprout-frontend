@@ -1,15 +1,40 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import LoginCard from "./LoginCard";
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
 
   function handleLogin() {
-    // TODO: implement login
+    setErrorMessage("");
+
+    axios.post(`${API_URL}/api/auth/login`, {}, {
+      headers: {
+        email: email,
+        password: password
+      }
+    })
+      .then(response => {
+        const jwt = response.data.jwt;
+        console.log("JWT:", jwt);
+      })
+      .catch(error => {
+        console.log("Error logging in:", error);
+        let errorMsg = "Something went wrong. Please try again.";
+
+        if (error.response?.data?.message) {
+          errorMsg = error.response.data.message;
+        } else if (error.message === "Network Error") {
+          errorMsg = "Unable to connect to server. Please try again later.";
+        }
+        setErrorMessage(errorMsg);
+      });
   }
 
   return (
