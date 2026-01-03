@@ -2,9 +2,10 @@ import SignUpLink from "./SignUpLink";
 import SearchBar from "./SearchBar";
 import ProviderRow from "./ProviderRow";
 
+import LoginLink from "./LoginLink";
+
 function LandingPage() {
     return (
-    <>
       <div className="flex flex-col bg-white">
         <div className="bg-gray-100">
           <div className="grid grid-cols-3 items-center px-4 py-2">
@@ -25,6 +26,7 @@ function LandingPage() {
             <div className="flex flex-row gap-5 items-center justify-end">
               <p className="font-bold">Become a provider (not working)</p>
               <SignUpLink />
+              <LoginLink />
             </div>
           </div>
           
@@ -59,8 +61,8 @@ function LandingPage() {
           <p className="py-6 px-6 font-bold">Reece Hutchison's Elmsprout.</p>
         </div>
       </div> 
-    </>
     )
+    
 }
 
 export default LandingPage;

@@ -5,18 +5,49 @@ interface LoginCardProps {
   setEmail: (value: string) => void;
   password: string;
   setPassword: (value: string) => void;
+  onLogin: () => void;
+  errorMessage?: string;
 }
 
-function LoginCard({ 
-  email, setEmail,
-  password, setPassword,
-}: LoginCardProps) {
+function LoginCard({
+  email,
+  setEmail,
+  password,
+  setPassword,
+  onLogin,
+  errorMessage,
+}: Readonly<LoginCardProps>) {
   return (
-    <>
-      <TextInput text="Your email" value={email} onChange={setEmail}/>
-      <TextInput text="Your password" value={password} onChange={setPassword}/>
-    </>
-  )
+    <div className="flex flex-col items-center text-center gap-4 max-w-sm w-full self-start">
+      <p className="font-bold text-xl">Log in to your Account</p>
+      <p className="text-gray-500 text-sm pb-4">
+        Welcome back! Please enter your details.
+      </p>
+
+      <div className="flex flex-col w-full">
+        <p className="text-left">Email</p>
+        <TextInput text="Enter your email address" value={email} onChange={setEmail} />
+      </div>
+
+      <div className="flex flex-col w-full">
+        <p className="text-left">Password</p>
+        <TextInput text="Enter your password" value={password} onChange={setPassword} type="password" />
+      </div>
+
+      <button
+        className="bg-green-700 text-white hover:bg-green-600 rounded-md w-full py-3 font-bold cursor-pointer"
+        onClick={onLogin}
+      >
+        Login
+      </button>
+
+      {errorMessage && (
+        <p className="text-red-600 text-sm max-w-full break-words">
+          {errorMessage}
+        </p>
+      )}
+    </div>
+  );
 }
 
-export default LoginCard; 
+export default LoginCard;

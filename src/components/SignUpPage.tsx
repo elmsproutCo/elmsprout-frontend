@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import SignUpCard from "./SignUpCard";
 import axios from "axios";
 
@@ -9,8 +10,8 @@ function SignUpPage() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
 
   function registerUser() {
     setErrorMessage(""); // reset error message
@@ -51,10 +52,22 @@ function SignUpPage() {
   }
 
   return (
-    <>
-      <div className="flex flex-col items-center gap-10 py-10">
-        <p className="font-bold">Sign up / Sign in buttons here! (toggle)</p>
-        <div className="flex justify-center py-5">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-10 py-10">
+        <div className="w-full px-4 flex justify-start">
+          <button
+            className="text-green-700 hover:text-blue-500 font-semibold cursor-pointer"
+            onClick={() => navigate('/')}
+          >
+            ← Back to home
+          </button>
+        </div>
+        <button
+          className="font-bold text-green-700 hover:text-blue-500 cursor-pointer"
+          onClick={() => navigate('/login')}
+        >
+          Go to Login
+        </button>
+        <div className="flex justify-center py-5 w-full">
           <SignUpCard 
             firstName={firstName}
             setFirstName={setFirstName}
@@ -69,8 +82,7 @@ function SignUpPage() {
           />
         </div>
       </div>
-    </>
-  );
+   );
 }
 
 export default SignUpPage;

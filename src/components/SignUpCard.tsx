@@ -13,16 +13,19 @@ interface SignUpCardProps {
   errorMessage: string;
 }
 
-function SignUpCard({ 
-  firstName, setFirstName,
-  lastName, setLastName,
-  email, setEmail,
-  password, setPassword,
+function SignUpCard({
+  firstName,
+  setFirstName,
+  lastName,
+  setLastName,
+  email,
+  setEmail,
+  password,
+  setPassword,
   onRegister,
-  errorMessage
-}: SignUpCardProps) {
+  errorMessage,
+}: Readonly<SignUpCardProps>) {
   return (
-    <>
       <div className="flex flex-col items-center text-center gap-4 max-w-sm">
         <p className="font-bold text-xl">Sign up for an Account</p>
         <p className="text-gray-500 text-sm pb-4">Let's get you set up so you can start using Elmsprout!</p>
@@ -67,7 +70,6 @@ function SignUpCard({
         <p>Or sign up using google or apple... (link)</p>
 
       </div>
-    </>
   )
 }
 
