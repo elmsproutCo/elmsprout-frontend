@@ -14,49 +14,49 @@ function ProviderRow({ serviceText } : ProviderRowProps) {
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
         <ProviderCard 
           name="Reece Hutchison"
           rate="30"
           service="Tutor"
           title="Computer Science"
-          imageUrl="/public/headshot.png"
+          imageUrl="/headshot.png"
         />
       </div>
     </div>
