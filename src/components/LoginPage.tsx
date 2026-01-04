@@ -26,7 +26,7 @@ function LoginPage() {
         localStorage.setItem('elmsprout_token', jwt);
         
         // Redirect to dashboard or home
-        navigate('/LandingPage');
+        navigate('/');
       })
       .catch(error => {
         console.log("Error logging in:", error);
