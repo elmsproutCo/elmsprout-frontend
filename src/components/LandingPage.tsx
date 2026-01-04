@@ -58,7 +58,7 @@ function LandingPage() {
         </div>
 
         <div className="bg-gray-100 h-50 w-full">
-          <p className="py-6 px-6 font-bold">Reece Hutchison's Elmsprout.</p>
+          <p className="py-6 px-6 font-bold">Reece Hutchison.</p>
         </div>
       </div> 
     )
