@@ -1,7 +1,7 @@
 import SignUpLink from "./SignUpLink";
 import SearchBar from "./SearchBar";
 import ProviderRow from "./ProviderRow";
-
+import DashboardLink from "./DashboardLink";
 import LoginLink from "./LoginLink";
 
 function LandingPage() {
@@ -27,6 +27,7 @@ function LandingPage() {
               <p className="font-bold">Become a provider (not working)</p>
               <SignUpLink />
               <LoginLink />
+              <DashboardLink />
             </div>
           </div>
           
