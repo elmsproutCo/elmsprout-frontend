@@ -4,7 +4,7 @@ import ProviderRow from "./ProviderRow";
 import DashboardLink from "./DashboardLink";
 import LoginLink from "./LoginLink";
 
-function LandingPage() {
+function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
     return (
       <div className="flex flex-col bg-white">
         <div className="bg-gray-100">
@@ -25,9 +25,14 @@ function LandingPage() {
             {/* RIGHT SIDE - Column 3 */}
             <div className="flex flex-row gap-5 items-center justify-end">
               <p className="font-bold">Become a provider (not working)</p>
-              <SignUpLink />
-              <LoginLink />
-              <DashboardLink />
+              {isLoggedIn ? (
+                <DashboardLink />
+              ) : (
+                <>
+                  <SignUpLink />
+                  <LoginLink />
+                </>
+              )}
             </div>
           </div>
           

@@ -13,31 +13,23 @@ function App() {
 
   useEffect(() => {
     const token = localStorage.getItem('elmsprout_token');
-    console.log('Token from localStorage:', token);
     if (token) {
       axios.post(`${API_URL}/api/auth/verify`, { token })
         .then(response => {
-          console.log('Verification response:', response.data);
           if (response.data.isValid) {
-            console.log('User is logged in');
             setIsLoggedIn(true);
           } else {
-            console.log('User is NOT logged in - invalid token');
             setIsLoggedIn(false);
           }
         })
-        .catch((error) => {
-          console.log('Verification failed with error:', error.response?.status, error.response?.data);
-          // Token is invalid/expired, remove it from localStorage
+        .catch(() => {
           localStorage.removeItem('elmsprout_token');
-          console.log('Removed invalid token from localStorage');
           setIsLoggedIn(false);
         })
         .finally(() => {
           setIsLoading(false);
         });
     } else {
-      console.log('No token found - user is NOT logged in');
       setIsLoggedIn(false);
       setIsLoading(false);
     }
@@ -57,7 +49,7 @@ function App() {
     <Router>
       <div className="min-h-screen bg-white">
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage isLoggedIn={isLoggedIn} />} />
           <Route path="/signUp" element={<SignUpPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
