@@ -5,7 +5,7 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
-function LoginPage({ setIsLoggedIn }: { setIsLoggedIn: (value: boolean) => void }) {
+function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -21,7 +21,6 @@ function LoginPage({ setIsLoggedIn }: { setIsLoggedIn: (value: boolean) => void 
       .then(response => {
         const jwt = response.data.token;
         localStorage.setItem('elmsprout_token', jwt);
-        setIsLoggedIn(true);
         navigate('/');
       })
       .catch(error => {
