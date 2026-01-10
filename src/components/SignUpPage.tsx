@@ -25,7 +25,17 @@ function SignUpPage() {
 
     axios.post(`${API_URL}/api/users/createUser`, newUser)
       .then(() => {
-        // User created successfully
+        // User created successfully, now log them in
+        return axios.post(`${API_URL}/api/auth/login`, {
+          email: email,
+          password: password
+        });
+      })
+      .then(response => {
+        // Login successful, save token and redirect
+        const jwt = response.data.token;
+        localStorage.setItem('elmsprout_token', jwt);
+        window.location.href = '/';
       })
       .catch(error => {
 
