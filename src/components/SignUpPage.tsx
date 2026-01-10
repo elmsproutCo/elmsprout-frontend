@@ -25,10 +25,9 @@ function SignUpPage() {
 
     axios.post(`${API_URL}/api/users/createUser`, newUser)
       .then(response => {
-        console.log("User created:", response.data);
+        // User created successfully
       })
       .catch(error => {
-        console.log("Error creating user:", error);
 
         let errorMessage = "Something went wrong. Please try again.";
 

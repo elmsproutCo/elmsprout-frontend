@@ -50,8 +50,8 @@ function App() {
       <div className="min-h-screen bg-white">
         <Routes>
           <Route path="/" element={<LandingPage isLoggedIn={isLoggedIn} />} />
-          <Route path="/signUp" element={<SignUpPage />} />
-          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signUp" element={isLoggedIn ? <Navigate to="/dashboard" /> : <SignUpPage />} />
+          <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" /> : <LoginPage />} />
           <Route
             path="/dashboard"
             element={isLoggedIn ? <DashboardPage /> : <Navigate to="/login" />}

@@ -20,16 +20,10 @@ function LoginPage() {
     })
       .then(response => {
         const jwt = response.data.token;
-        console.log("JWT:", jwt);
-        
-        // Save to local storage
         localStorage.setItem('elmsprout_token', jwt);
-        
-        // Redirect to dashboard or home
         navigate('/');
       })
       .catch(error => {
-        console.log("Error logging in:", error);
         let errorMsg = "Something went wrong. Please try again.";
 
         if (error.response?.data?.message) {
