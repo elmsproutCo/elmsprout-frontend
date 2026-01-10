@@ -7,7 +7,7 @@ function LogoutLink() {
     return (
         <button
             onClick={handleLogout}
-            className="bg-green-700 px-6 py-2 rounded-full text-white hover:bg-green-600"
+            className="bg-green-700 px-6 py-2 rounded-full text-white hover:bg-green-600 transition-colors duration-200 cursor-pointer"
         >
             Logout
         </button>
