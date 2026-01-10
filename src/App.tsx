@@ -14,19 +14,15 @@ function App() {
   useEffect(() => {
     const token = localStorage.getItem('elmsprout_token');
     if (token) {
-      console.log('Verifying token:', token.substring(0, 20) + '...');
       axios.post(`${API_URL}/api/auth/verify`, { token })
         .then(response => {
-          console.log('Verification succeeded:', response.data);
           if (response.data.isValid) {
             setIsLoggedIn(true);
           } else {
             setIsLoggedIn(false);
           }
         })
-        .catch((error) => {
-          console.error('Verification failed:', error.response?.status, error.response?.data);
-          console.log('Removing invalid token');
+        .catch(() => {
           localStorage.removeItem('elmsprout_token');
           setIsLoggedIn(false);
         })
@@ -34,7 +30,6 @@ function App() {
           setIsLoading(false);
         });
     } else {
-      console.log('No token found');
       setIsLoggedIn(false);
       setIsLoading(false);
     }

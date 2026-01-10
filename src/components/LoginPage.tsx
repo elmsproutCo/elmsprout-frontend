@@ -20,9 +20,7 @@ function LoginPage() {
     })
       .then(response => {
         const jwt = response.data.token;
-        console.log('Login successful, token received:', jwt.substring(0, 20) + '...');
         localStorage.setItem('elmsprout_token', jwt);
-        console.log('Token saved to localStorage, redirecting...');
         window.location.href = '/';
       })
       .catch(error => {
