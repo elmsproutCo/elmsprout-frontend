@@ -24,7 +24,7 @@ function SignUpPage() {
     }
 
     axios.post(`${API_URL}/api/users/createUser`, newUser)
-      .then(response => {
+      .then(() => {
         // User created successfully
       })
       .catch(error => {
