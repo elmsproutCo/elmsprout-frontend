@@ -3,6 +3,7 @@ import SearchBar from "./SearchBar";
 import ProviderRow from "./ProviderRow";
 import DashboardLink from "./DashboardLink";
 import LoginLink from "./LoginLink";
+import LogoutLink from "./LogoutLink";
 
 function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
     return (
@@ -26,7 +27,10 @@ function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
             <div className="flex flex-row gap-5 items-center justify-end">
               <p className="font-bold">Become a provider (not working)</p>
               {isLoggedIn ? (
-                <DashboardLink />
+                <>
+                  <DashboardLink />
+                  <LogoutLink />
+                </>
               ) : (
                 <>
                   <SignUpLink />
