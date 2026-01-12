@@ -1,7 +1,9 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';import LandingPage from "./components/LandingPage"
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import LandingPage from "./components/LandingPage"
 import SignUpPage from './components/SignUpPage';
 import LoginPage from './components/LoginPage';
 import DashboardPage from './components/DashboardPage';
+import NotFoundPage from './components/NotFoundPage';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -56,6 +58,7 @@ function App() {
             path="/dashboard"
             element={isLoggedIn ? <DashboardPage /> : <Navigate to="/login" />}
           />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
     </Router>
