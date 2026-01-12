@@ -12,7 +12,7 @@ function NotFoundPage() {
           The page you're looking for doesn't exist.
         </p>
         <button
-          className="px-6 py-3 bg-green-700 text-white rounded-md hover:bg-green-800 transition-colors font-semibold"
+          className="px-6 py-3 bg-green-700 text-white rounded-md hover:bg-green-600 transition-colors duration-200 font-semibold cursor-pointer"
           onClick={() => navigate('/')}
         >
           Go Back Home
