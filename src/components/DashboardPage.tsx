@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
@@ -23,6 +24,7 @@ function DashboardPage({ providerStatus }: { providerStatus: ProviderStatus | nu
   const [userData, setUserData] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem("elmsprout_token");
@@ -55,6 +57,14 @@ function DashboardPage({ providerStatus }: { providerStatus: ProviderStatus | nu
 
   return (
     <div className="min-h-screen p-8">
+      <div className="w-full mb-6">
+        <button
+          className="text-green-700 hover:text-blue-500 font-semibold cursor-pointer"
+          onClick={() => navigate('/')}
+        >
+          ← Back to home
+        </button>
+      </div>
       <h1 className="text-2xl font-bold mb-4">Welcome, {userData?.firstName} {userData?.lastName}!</h1>
       <p className="text-gray-600 mb-6">Email: {userData?.email}</p>
 
