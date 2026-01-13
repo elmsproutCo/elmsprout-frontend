@@ -4,6 +4,7 @@ import SignUpPage from './components/SignUpPage';
 import LoginPage from './components/LoginPage';
 import DashboardPage from './components/DashboardPage';
 import NotFoundPage from './components/NotFoundPage';
+import ProviderSignUpPage from './components/ProviderSignUpPage';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -58,6 +59,7 @@ function App() {
             path="/dashboard"
             element={isLoggedIn ? <DashboardPage /> : <Navigate to="/login" />}
           />
+          <Route path="/providerSignUp" element={isLoggedIn ? <ProviderSignUpPage /> : <Navigate to="/signUp" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
