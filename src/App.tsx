@@ -10,9 +10,16 @@ import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
+interface ProviderStatus {
+  id: string;
+  isApproved: boolean;
+  isSuspended: boolean;
+}
+
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [providerStatus, setProviderStatus] = useState<ProviderStatus | null>(null)
 
   useEffect(() => {
     const token = localStorage.getItem('elmsprout_token');
@@ -21,8 +28,24 @@ function App() {
         .then(response => {
           if (response.data.isValid) {
             setIsLoggedIn(true);
+            // Fetch provider status after successful auth (404 is ok - means no provider record)
+            return axios.get(`${API_URL}/api/providers/status`, {
+              headers: { Authorization: `Bearer ${token}` }
+            }).catch(error => {
+              // 404 is expected if user is not a provider
+              if (error.response?.status === 404) {
+                return null;
+              }
+              throw error;
+            });
           } else {
             setIsLoggedIn(false);
+            return null;
+          }
+        })
+        .then(response => {
+          if (response?.data) {
+            setProviderStatus(response.data);
           }
         })
         .catch(() => {
@@ -52,14 +75,14 @@ function App() {
     <Router>
       <div className="min-h-screen bg-white">
         <Routes>
-          <Route path="/" element={<LandingPage isLoggedIn={isLoggedIn} />} />
+          <Route path="/" element={<LandingPage isLoggedIn={isLoggedIn} providerStatus={providerStatus} />} />
           <Route path="/signUp" element={isLoggedIn ? <Navigate to="/dashboard" /> : <SignUpPage />} />
           <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" /> : <LoginPage />} />
           <Route
             path="/dashboard"
-            element={isLoggedIn ? <DashboardPage /> : <Navigate to="/login" />}
+            element={isLoggedIn ? <DashboardPage providerStatus={providerStatus} /> : <Navigate to="/login" />}
           />
-          <Route path="/providerSignUp" element={isLoggedIn ? <ProviderSignUpPage /> : <Navigate to="/signUp" />} />
+          <Route path="/providerSignUp" element={isLoggedIn ? (providerStatus ? <Navigate to="/dashboard" /> : <ProviderSignUpPage />) : <Navigate to="/signUp" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>

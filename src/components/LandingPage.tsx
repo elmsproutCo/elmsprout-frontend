@@ -6,7 +6,13 @@ import LoginLink from "./LoginLink";
 import LogoutLink from "./LogoutLink";
 import ProviderSignUpLink from "./ProviderSignUpLink";
 
-function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
+interface ProviderStatus {
+  id: string;
+  isApproved: boolean;
+  isSuspended: boolean;
+}
+
+function LandingPage({ isLoggedIn, providerStatus }: { isLoggedIn: boolean; providerStatus: ProviderStatus | null }) {
     return (
       <div className="flex flex-col bg-white">
         <div className="bg-gray-100">
@@ -26,7 +32,7 @@ function LandingPage({ isLoggedIn }: { isLoggedIn: boolean }) {
             
             {/* RIGHT SIDE - Column 3 */}
             <div className="flex flex-row gap-5 items-center justify-end">
-              <ProviderSignUpLink />
+              {isLoggedIn && !providerStatus && <ProviderSignUpLink />}
               {isLoggedIn ? (
                 <>
                   <DashboardLink />
