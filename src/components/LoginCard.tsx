@@ -20,7 +20,7 @@ function LoginCard({
   return (
     <div className="flex flex-col items-center text-center gap-4 max-w-sm w-full self-start">
       <p className="font-bold text-xl">Log in to your Account</p>
-      <p className="text-gray-500 text-sm pb-4">
+      <p className="text-neutral-500 text-sm pb-4">
         Welcome back! Please enter your details.
       </p>
 
@@ -35,14 +35,14 @@ function LoginCard({
       </div>
 
       <button
-        className="bg-green-700 text-white hover:bg-green-600 rounded-md w-full py-3 font-bold cursor-pointer"
+        className="bg-primary text-white hover:bg-primary-hover rounded-md w-full py-3 font-bold cursor-pointer"
         onClick={onLogin}
       >
         Login
       </button>
 
       {errorMessage && (
-        <p className="text-red-600 text-sm max-w-full break-words">
+        <p className="text-error text-sm max-w-full break-words">
           {errorMessage}
         </p>
       )}

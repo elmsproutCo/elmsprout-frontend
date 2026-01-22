@@ -65,7 +65,7 @@ function App() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <div className="text-lg text-gray-600">Verifying authentication...</div>
+          <div className="text-lg text-neutral-600">Verifying authentication...</div>
         </div>
       </div>
     );

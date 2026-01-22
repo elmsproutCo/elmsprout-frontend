@@ -15,14 +15,14 @@ function ProviderCard({ name, rate, service, title, imageUrl } : ProviderCardPro
             />
             <div className="px-4 py-5">  
                 <div className="flex justify-between">
-                    <h3 className="text-xl font-medium text-gray-800 tracking-tight">  
+                    <h3 className="text-xl font-medium text-neutral-800 tracking-tight">  
                         {name}
                     </h3>
-                    <h3 className="text-base font-medium text-gray-500 tracking-tight">
+                    <h3 className="text-base font-medium text-neutral-500 tracking-tight">
                         {rate}$ CAD / hour 
                     </h3>
                 </div>
-                <p className="text-sm text-gray-500 mt-1.5 leading-snug"> 
+                <p className="text-sm text-neutral-500 mt-1.5 leading-snug"> 
                     {title} {service}
                 </p>
             </div>

@@ -49,7 +49,7 @@ function ProviderSignUpPage() {
         <div className="min-h-screen flex flex-col items-center justify-center gap-10 py-10">
             <div className="w-full px-4 flex justify-start">
                 <button
-                    className="text-green-700 hover:text-blue-500 font-semibold cursor-pointer"
+                    className="text-primary hover:text-link-hover font-semibold cursor-pointer"
                     onClick={() => navigate('/dashboard')}
                 >
                     ← Back to dashboard
@@ -59,14 +59,14 @@ function ProviderSignUpPage() {
             <div className="flex justify-center py-5 w-full">
                 <div className="flex flex-col items-center text-center gap-4 max-w-2xl w-full px-4">
                     <p className="font-bold text-xl">Become a Provider</p>
-                    <p className="text-gray-500 text-sm pb-4">
+                    <p className="text-neutral-500 text-sm pb-4">
                         Tell us about yourself and your qualifications. We'll review your application and get back to you soon!
                     </p>
 
                     <div className="flex flex-col w-full">
                         <p className="text-left font-medium mb-2">Bio</p>
                         <textarea
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500 focus:border-green-500 resize-none"
+                            className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-1 focus:ring-primary-ring focus:border-primary-ring resize-none"
                             placeholder="Tell us about yourself, your experience, and what services you'd like to offer..."
                             value={bio}
                             onChange={(e) => setBio(e.target.value)}
@@ -77,7 +77,7 @@ function ProviderSignUpPage() {
                     <div className="flex flex-col w-full">
                         <p className="text-left font-medium mb-2">Credentials</p>
                         <textarea
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-green-500 focus:border-green-500 resize-none"
+                            className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-1 focus:ring-primary-ring focus:border-primary-ring resize-none"
                             placeholder="List your credentials, certifications, or qualifications (one per line)..."
                             value={credentials}
                             onChange={(e) => setCredentials(e.target.value)}
@@ -85,12 +85,12 @@ function ProviderSignUpPage() {
                         />
                     </div>
 
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-neutral-600 text-sm">
                         By submitting, you agree to Elmsprout's Provider Terms and Conditions
                     </p>
 
                     <button
-                        className="bg-green-700 text-white hover:bg-green-600 rounded-md w-full py-3 font-bold cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed"
+                        className="bg-primary text-white hover:bg-primary-hover rounded-md w-full py-3 font-bold cursor-pointer disabled:bg-neutral-400 disabled:cursor-not-allowed"
                         onClick={submitProviderApplication}
                         disabled={isSubmitting || !bio.trim() || !credentials.trim()}
                     >
@@ -98,7 +98,7 @@ function ProviderSignUpPage() {
                     </button>
 
                     {errorMessage && (
-                        <p className="text-red-600 text-sm max-w-full break-words">
+                        <p className="text-error text-sm max-w-full break-words">
                             {errorMessage}
                         </p>
                     )}

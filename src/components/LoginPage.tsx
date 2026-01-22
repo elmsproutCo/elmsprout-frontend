@@ -39,14 +39,14 @@ function LoginPage() {
     <div className="min-h-screen flex flex-col items-center justify-start gap-10 pt-20 pb-10">
       <div className="w-full px-4 flex justify-start">
         <button
-          className="text-green-700 hover:text-blue-500 font-semibold cursor-pointer"
+          className="text-primary hover:text-link-hover font-semibold cursor-pointer"
           onClick={() => navigate('/')}
         >
           ← Back to home
         </button>
       </div>
       <button
-        className="font-bold text-green-700 hover:text-blue-500 cursor-pointer"
+        className="font-bold text-primary hover:text-link-hover cursor-pointer"
         onClick={() => navigate('/signUp')}
       >
         Go to Sign Up 

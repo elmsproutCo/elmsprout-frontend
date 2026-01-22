@@ -28,7 +28,7 @@ function SignUpCard({
   return (
       <div className="flex flex-col items-center text-center gap-4 max-w-sm">
         <p className="font-bold text-xl">Sign up for an Account</p>
-        <p className="text-gray-500 text-sm pb-4">Let's get you set up so you can start using Elmsprout!</p>
+        <p className="text-neutral-500 text-sm pb-4">Let's get you set up so you can start using Elmsprout!</p>
         
         <div className="flex flex-row gap-2">
           <div className="flex flex-col">
@@ -51,17 +51,17 @@ function SignUpCard({
           <TextInput text="Enter a strong password" value={password} onChange={setPassword} type="password" />
         </div>
       
-        <p className="text-gray-600 text-sm">I accept Elmsprout's Terms and Conditions (link)</p>
+        <p className="text-neutral-600 text-sm">I accept Elmsprout's Terms and Conditions (link)</p>
 
        <button
-          className="bg-green-700 text-white hover:bg-green-600 rounded-md w-full py-3 font-bold cursor-pointer"
+          className="bg-primary text-white hover:bg-primary-hover rounded-md w-full py-3 font-bold cursor-pointer"
           onClick={onRegister}
         >
           Sign Up
         </button>
 
         {errorMessage && (
-          <p className="text-red-600 text-sm max-w-full break-words">
+          <p className="text-error text-sm max-w-full break-words">
             {errorMessage}
           </p>
         )}

@@ -14,15 +14,15 @@ interface ProviderStatus {
 
 function LandingPage({ isLoggedIn, providerStatus }: { isLoggedIn: boolean; providerStatus: ProviderStatus | null }) {
     return (
-      <div className="flex flex-col bg-white">
-        <div className="bg-gray-100">
+      <div className="flex flex-col bg-neutral-50">
+        <div className="bg-neutral-100">
           <div className="grid grid-cols-3 items-center px-4 py-2">
             {/* LEFT SIDE - Column 1 */}
             <div className="flex items-center">
-              <div className="h-10 w-10 bg-green-700 rounded-full flex items-center justify-center">
+              <div className="h-10 w-10 bg-primary rounded-full flex items-center justify-center">
                 <p className="text-white text-xs">Logo</p>
               </div>
-              <p className="px-3 text-green-700 font-bold">Elmsprout</p>
+              <p className="px-3 text-primary font-bold">Elmsprout</p>
             </div>
             
             {/* MIDDLE - Column 2 (perfectly centered) */}
@@ -74,7 +74,7 @@ function LandingPage({ isLoggedIn, providerStatus }: { isLoggedIn: boolean; prov
           <ProviderRow serviceText="Trainers"/>
         </div>
 
-        <div className="bg-gray-100 h-50 w-full">
+        <div className="bg-neutral-200 h-50 w-full">
           <p className="py-6 px-6 font-bold">Reece Hutchison.</p>
         </div>
       </div> 

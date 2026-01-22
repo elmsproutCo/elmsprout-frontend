@@ -24,7 +24,7 @@ function SearchBar({
 }: SearchBarProps) {
   return (
     <>
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-md">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-md">
         <div className="flex">
           <SearchBarButton 
             text={button1Text} 
