@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import SignUpLink from "./SignUpLink";
-import SearchBar from "./SearchBar";
+
 import ProviderRow from "./ProviderRow";
 import DashboardLink from "./DashboardLink";
 import LoginLink from "./LoginLink";
@@ -85,22 +85,6 @@ function LandingPage({ isLoggedIn, providerStatus }: { isLoggedIn: boolean; prov
             </div>
           </div>
 
-          {/* Search Bar */}
-          <div className="flex justify-center px-4 py-8">
-
-            <div className="w-full max-w-5xl">
-              <SearchBar
-                button1Text="What"
-                button2Text="Where"
-                button3Text="When"
-                button1Function={() => console.log("What!")}
-                button2Function={() => console.log("Where!")}
-                button3Function={() => console.log("When!")}
-                searchButtonFunction={() => console.log("Search!")}
-                searchEmoji="🔍"
-              />
-            </div>
-          </div>
         </div>
 
         <div className="py-10"/>
@@ -121,8 +105,11 @@ function LandingPage({ isLoggedIn, providerStatus }: { isLoggedIn: boolean; prov
           )}
         </div>
 
-        <div className="bg-neutral-200 h-50 w-full">
-          <p className="py-6 px-6 font-bold">Reece Hutchison.</p>
+        <div className="bg-neutral-200 w-full py-8 px-6">
+          <p className="font-bold text-neutral-700">Contact us</p>
+          <a href="mailto:elmsprout.co@gmail.com" className="text-primary hover:text-link-hover text-sm">
+            elmsprout.co@gmail.com
+          </a>
         </div>
       </div>
     )
