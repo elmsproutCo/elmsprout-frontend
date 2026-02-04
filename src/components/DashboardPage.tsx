@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import TextInput from "./TextInput";
+import ImageUpload from "./ImageUpload";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
@@ -140,8 +141,19 @@ function DashboardPage({ providerStatus }: { providerStatus: ProviderStatus | nu
           ← Back to home
         </button>
       </div>
-      <h1 className="text-2xl font-bold mb-4">Welcome, {userData?.firstName} {userData?.lastName}!</h1>
-      <p className="text-neutral-600 mb-6">Email: {userData?.email}</p>
+      <div className="flex items-center gap-6 mb-6">
+        <ImageUpload
+          currentImage={userData?.image || null}
+          name={`${userData?.firstName} ${userData?.lastName}`}
+          onImageUpdated={(imageUrl) =>
+            setUserData((prev) => prev ? { ...prev, image: imageUrl } : prev)
+          }
+        />
+        <div>
+          <h1 className="text-2xl font-bold">Welcome, {userData?.firstName} {userData?.lastName}!</h1>
+          <p className="text-neutral-600">Email: {userData?.email}</p>
+        </div>
+      </div>
 
       {providerStatus && (
         <div className="mb-6">

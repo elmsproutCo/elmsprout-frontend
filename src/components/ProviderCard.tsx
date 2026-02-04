@@ -15,10 +15,18 @@ function ProviderCard({ id, name, rate, service, title, imageUrl, durationMinute
 
     return (
         <div className="w-80 flex-shrink-0 cursor-pointer" onClick={() => navigate(`/listing/${id}`)}>
-            <img
-                src={imageUrl || "/headshot.png"}
-                className="w-full h-50 object-cover rounded-3xl shadow-sm"
-            />
+            {imageUrl ? (
+                <img
+                    src={imageUrl}
+                    className="w-full h-50 object-cover rounded-3xl shadow-sm"
+                />
+            ) : (
+                <div className="w-full h-50 bg-primary rounded-3xl shadow-sm flex items-center justify-center">
+                    <span className="text-white text-3xl font-bold">
+                        {name.split(" ").map((n) => n[0]).join("").toUpperCase()}
+                    </span>
+                </div>
+            )}
             <div className="px-4 py-5">
                 <div className="flex justify-between">
                     <h3 className="text-xl font-medium text-neutral-800 tracking-tight">

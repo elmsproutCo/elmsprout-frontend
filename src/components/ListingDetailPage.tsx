@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import ProfileImage from "./ProfileImage";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
@@ -93,9 +94,10 @@ function ListingDetailPage() {
         {/* Provider Info */}
         <div className="border-t border-neutral-200 pt-8">
           <div className="flex items-center gap-4 mb-4">
-            <img
-              src={listing.providerImage || "/headshot.png"}
-              className="w-16 h-16 rounded-full object-cover"
+            <ProfileImage
+              src={listing.providerImage}
+              name={listing.providerName}
+              size="md"
             />
             <h2 className="text-2xl font-bold text-neutral-800">{listing.providerName}</h2>
           </div>
